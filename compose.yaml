@@ -1,0 +1,26 @@
+services:
+  scan:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DEV_LOGIN: 'false'
+      DATA_DIR: /data
+      INBOX_DIR: /inbox
+      SAML_IDP_CERT_FILE: /certs/authentik.pem
+    ports:
+      # Solo locale: davanti ci va il reverse proxy con HTTPS.
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - data:/data
+      # La stessa cartella che la stampante raggiunge via SMB; scrivibile dall'uid 1000.
+      - ./inbox:/inbox
+      - ./certs:/certs:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  data:

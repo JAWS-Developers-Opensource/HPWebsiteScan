@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+inbox
+certs
+coverage
+.env
+.env.*
+!.env.example
+!.env.development.example
+*.log
